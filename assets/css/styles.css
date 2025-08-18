@@ -1,0 +1,30 @@
+
+:root {
+  --bg: #0b0e12;
+  --fg: #e6edf3;
+  --muted: #9aa4b2;
+  --brand: #59c9a5;
+  --card: #11161d;
+  --ring: #2b3542;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; background: var(--bg); color: var(--fg); font-family: system-ui, -apple-system, Segoe UI, Roboto, Inter, 'Helvetica Neue', Arial, 'Noto Sans', 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', sans-serif; }
+.skip-link { position: absolute; left: -9999px; top: auto; width: 1px; height: 1px; overflow: hidden; }
+.skip-link:focus { position: fixed; left: 1rem; top: 1rem; width: auto; height: auto; padding: .5rem .75rem; background: var(--brand); color: #00140e; border-radius: .5rem; z-index: 10000; }
+.site-header { position: sticky; top: 0; backdrop-filter: blur(10px); background: color-mix(in oklab, var(--bg), transparent 40%); border-bottom: 1px solid var(--ring); z-index: 10; }
+.nav { display: flex; gap: 1rem; padding: .75rem 1rem; }
+.nav a { color: var(--muted); text-decoration: none; font-weight: 600; }
+.nav a:hover { color: var(--fg); }
+.hero { margin: 2rem 1rem; font-size: clamp(28px, 4vw, 48px); }
+.hero .hl { color: var(--brand); }
+.hero .sub { font-size: .6em; color: var(--muted); font-weight: 500; }
+.section { padding: 4rem 1rem; border-top: 1px solid var(--ring); }
+.cards { list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1rem; padding: 0; margin: 1rem 0 0 0; }
+.card { background: var(--card); border: 1px solid var(--ring); border-radius: 16px; padding: 1rem; box-shadow: 0 10px 30px rgba(0,0,0,.25); }
+#motion-overlay { position: fixed; left: 0; top: 0; width: 100%; height: 100vh; pointer-events: none; z-index: 1; }
+#butterfly { position: fixed; width: 28px; height: 24px; z-index: 2; inset: auto auto auto auto; transform-origin: center; }
+.site-footer { padding: 2rem 1rem; border-top: 1px solid var(--ring); color: var(--muted); text-align: center; }
+@media (prefers-reduced-motion: reduce) {
+  #motion-overlay { display: none; }
+  #butterfly { position: absolute; top: 16px; left: 16px; }
+}

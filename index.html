@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Alfredo López — Portfolio</title>
+    <meta name="description" content="Portfolio técnico: blockchain, DeFi, IA, cloud.">
+    <link rel="preload" href="assets/img/butterfly.png" as="image" type="image/png" />
+    <link rel="stylesheet" href="assets/css/styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Saltar al contenido</a>
+    <header class="site-header">
+      <nav class="nav">
+        <a href="#about">Sobre mí</a>
+        <a href="#work">Proyectos</a>
+        <a href="#talks">Charlas</a>
+        <a href="#contact">Contacto</a>
+      </nav>
+      <h1 class="hero">Hola, soy <span class="hl">Alfredo</span> — <span class="sub">Blockchain · DeFi · IA</span></h1>
+    </header>
+
+    <!-- Decorative butterfly (screen-reader hidden) -->
+    <img id="butterfly" src="assets/img/butterfly.png" alt="" aria-hidden="true" />
+
+    <!-- SVG overlay path the butterfly will follow -->
+    <svg id="motion-overlay" viewBox="0 0 100 300" preserveAspectRatio="none" aria-hidden="true">
+      <!-- Path goes from top-left, meanders across sections, and exits bottom-right -->
+      <path id="path" d="M5,10 C30,20 60,0 95,20
+                         C70,40 30,60 10,80
+                         C25,110 80,110 90,140
+                         C60,170 40,200 15,210
+                         C35,230 65,250 95,260
+                         " fill="none" stroke="transparent" stroke-width="1"/>
+    </svg>
+
+    <main id="main">
+      <section id="about" class="section">
+        <h2>Sobre mí</h2>
+        <p>Senior backend & smart contracts developer con foco en seguridad, ERC-4626/7540 y automatización con IA.</p>
+      </section>
+
+      <section id="work" class="section">
+        <h2>Proyectos</h2>
+        <ul class="cards">
+          <li class="card"><h3>Safe Infrastructure (Hedera)</h3><p>Deploys, tx-indexer, gateways y tooling.</p></li>
+          <li class="card"><h3>Vaults ERC-4626/7540</h3><p>Arquitectura multichain y cross-chain.</p></li>
+          <li class="card"><h3>AI + DeFi</h3><p>Ejecución automatizada con Python/FastAPI.</p></li>
+        </ul>
+      </section>
+
+      <section id="talks" class="section">
+        <h2>Charlas</h2>
+        <p>Auditoría de seguridad, gas optimizations, infra de Safe, MCP para QA web.</p>
+      </section>
+
+      <section id="contact" class="section">
+        <h2>Contacto</h2>
+        <p>Escríbeme en <a href="mailto:alfredo@example.com">alfredo@example.com</a> o por X/Twitter.</p>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <small>© <span id="year"></span> Alfredo López. Hecho con Anime.js + Playwright.</small>
+    </footer>
+
+    <!-- Anime.js ESM from jsDelivr (v4) -->
+    <script type="module" src="assets/js/main.js"></script>
+  </body>
+</html>

@@ -1,0 +1,44 @@
+
+# Cursor Rules — Alfredo's GitHub Pages + Anime.js + MCP
+
+## Context
+
+- Static site hosted on GitHub Pages (no framework).
+- JS kept vanilla + ESM imports.
+- Animation powered by Anime.js v4 (ESM from jsDelivr).
+- QA & iteration driven by MCP tools: Playwright MCP (preferred), Browser MCP (Chrome extension), optional Puppeteer MCP.
+
+## Code Style
+
+- Use TypeScript only for tests; site JS stays ES modules in /assets/js.
+- Keep bundleless approach (no Vite) unless explicitly requested.
+- Never block rendering: only module scripts at end of body.
+- Respect accessibility: reduced motion, proper contrast, keyboard nav.
+
+## Animation Rules
+
+- Only use `animejs` v4 ESM imports: `import { animate, svg } from 'https://cdn.jsdelivr.net/npm/animejs/+esm'`.
+- Prefer `svg.createMotionPath(path)` to move the butterfly.
+- Provide `prefers-reduced-motion` fallback (no animation).
+- Strict budget: main.js < 5 KB gzip; don’t add heavy libs.
+
+## Testing & QA (MCP-first)
+
+- When asked to “run tests” or “audit”, use Playwright MCP tools:
+  - `browser_navigate` to open the deployed page.
+  - `browser_take_screenshot` for above-the-fold.
+  - `browser_evaluate` to inspect FPS, layout shifts, and DOM.
+- Run a11y with `@axe-core/playwright` in Playwright tests.
+- Optional: Lighthouse CI in GitHub Action with performance budget: PWA not required, Perf ≥ 90, A11y ≥ 95.
+
+## Files
+
+- index.html, /assets/css/styles.css, /assets/js/main.js, /assets/img/butterfly.svg
+- Playwright config & tests in /tests
+- GitHub Actions: pages deploy + Playwright + Lighthouse CI
+
+## Prompts for Cursor Chat (quick actions)
+
+- “Open the project locally with a static server and run Playwright tests.”
+- “Using Playwright MCP, navigate to the deployed GitHub Pages URL and take a 1366×768 screenshot.”
+- “Refactor main.js to make the butterfly speed react to scroll more smoothly (without jank).”
