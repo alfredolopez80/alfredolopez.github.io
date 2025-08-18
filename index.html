@@ -5,12 +5,26 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Alfredo López — Developer Portfolio</title>
     <meta name="description" content="Developer portfolio: Blockchain, DeFi, AI, Cloud.">
+	<link rel="icon" href="assets/img/favicon-butterfly.ico" sizes="any" />
+	<link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-butterfly-32.png" />
+	<link rel="apple-touch-icon" href="assets/img/apple-touch-icon-butterfly.png" />
     <!-- GitHub Contributions Calendar CSS (responsive) -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/github-calendar@2.3.2/dist/github-calendar-responsive.css" />
     <link rel="preload" href="assets/img/butterfly.png" as="image" type="image/png" />
     <link rel="stylesheet" href="assets/css/styles.css" />
+    <link rel="preload" href="https://cdn.jsdelivr.net/npm/github-calendar@2.3.2/dist/github-calendar-responsive.css" as="style" />
   </head>
   <body>
+  	<img id="butterfly" src="assets/img/butterfly.png" alt="" aria-hidden="true" />
+	<svg id="motion-overlay" viewBox="0 0 100 300" preserveAspectRatio="none" aria-hidden="true">
+	<path id="path"
+			d="M5,10 C30,20 60,0 95,20
+			C70,40 30,60 10,80
+			C25,110 80,110 90,140
+			C60,170 40,200 15,210
+			C35,230 65,250 95,260"
+			fill="none" stroke="transparent" stroke-width="1" />
+	</svg>
     <a class="skip-link" href="#main">Skip to content</a>
     <header class="site-header">
       <nav class="nav">
@@ -23,19 +37,7 @@
       <h1 class="hero">Hi, I'm <span class="hl">Alfredo</span> — <span class="sub">Blockchain · DeFi · AI</span></h1>
     </header>
 
-    <!-- Decorative butterfly (screen-reader hidden) -->
-    <img id="butterfly" src="assets/img/butterfly.png" alt="" aria-hidden="true" />
 
-    <!-- SVG overlay path the butterfly will follow -->
-    <svg id="motion-overlay" viewBox="0 0 100 300" preserveAspectRatio="none" aria-hidden="true">
-      <!-- Path goes from top-left, meanders across sections, and exits bottom-right -->
-      <path id="path" d="M5,10 C30,20 60,0 95,20
-                         C70,40 30,60 10,80
-                         C25,110 80,110 90,140
-                         C60,170 40,200 15,210
-                         C35,230 65,250 95,260
-                         " fill="none" stroke="transparent" stroke-width="1"/>
-    </svg>
 
     <main id="main">
       <section id="about" class="section">

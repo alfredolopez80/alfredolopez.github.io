@@ -1,0 +1,27 @@
+{
+	"mcpServers": {
+		"playwright": {
+			"command": "npx",
+			"args": [
+				"@playwright/mcp@latest"
+			]
+		},
+		"browser-mcp": {
+			"command": "npx",
+			"args": [
+				"browsermcp@latest"
+			]
+		},
+		"puppeteer": {
+			"command": "npx",
+			"args": [
+				"-y",
+				"@modelcontextprotocol/server-puppeteer"
+			],
+			"env": {
+				"PUPPETEER_LAUNCH_OPTIONS": "{ \"headless\": false }",
+				"ALLOW_DANGEROUS": "true"
+			}
+		}
+	}
+}

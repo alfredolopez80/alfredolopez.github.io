@@ -29,6 +29,10 @@
 }
 * { box-sizing: border-box; }
 html, body { margin: 0; padding: 0; background: var(--bg); color: var(--fg); font-family: system-ui, -apple-system, Segoe UI, Roboto, Inter, 'Helvetica Neue', Arial, 'Noto Sans', 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', sans-serif; }
+.section a, p a, a { color: var(--info); text-decoration: underline; }
+.section a:visited, p a:visited, a:visited { color: var(--info); }
+.section a:hover, p a:hover, a:hover { color: var(--brand-blue-hover); }
+.section a:focus-visible, p a:focus-visible, a:focus-visible { outline: 2px solid var(--info); outline-offset: 2px; border-radius: 2px; }
 .skip-link { position: absolute; left: -9999px; top: auto; width: 1px; height: 1px; overflow: hidden; }
 .skip-link:focus { position: fixed; left: 1rem; top: 1rem; width: auto; height: auto; padding: .5rem .75rem; background: var(--brand); color: #00140e; border-radius: .5rem; z-index: 10000; }
 .site-header { position: sticky; top: 0; backdrop-filter: blur(10px); background: color-mix(in oklab, var(--bg), transparent 40%); border-bottom: 1px solid var(--ring); z-index: 10; }
@@ -46,7 +50,7 @@ html, body { margin: 0; padding: 0; background: var(--bg); color: var(--fg); fon
 .skills-grid img { width: 100%; height: auto; border-radius: 12px; border: 1px solid var(--ring); background: var(--card); }
 .muted { color: var(--muted); font-size: .9rem; margin-top: .75rem; }
 .links { list-style: none; padding: 0; margin: .5rem 0 0 0; display: flex; gap: 1rem; }
-.links a { color: var(--fg); text-decoration: underline; }
+.links a { color: var(--info); text-decoration: underline; }
 .skills-summary-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem; }
 .skills-col { background: var(--card); border: 1px solid var(--ring); border-radius: 16px; padding: 1rem; }
 .list { margin: .25rem 0 0 1rem; }
@@ -74,4 +78,24 @@ html, body { margin: 0; padding: 0; background: var(--bg); color: var(--fg); fon
 @media (prefers-reduced-motion: reduce) {
   #motion-overlay { display: none; }
   #butterfly { position: absolute; top: 16px; left: 16px; }
+}
+
+#motion-overlay {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+}
+
+#butterfly {
+  position: fixed;
+  width: 28px;   /* Ajusta 24–32px a tu gusto */
+  height: 28px;
+  z-index: 2;
+  transform-origin: center;
+}
+
+/* Accesibilidad: si el usuario pide reducir movimiento, puedes optar por ocultar el overlay */
+@media (prefers-reduced-motion: reduce) {
+  #motion-overlay { display: none; }
 }
