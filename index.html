@@ -1,23 +1,26 @@
 <!doctype html>
-<html lang="es">
+<html lang="en">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Alfredo López — Portfolio</title>
-    <meta name="description" content="Portfolio técnico: blockchain, DeFi, IA, cloud.">
+    <title>Alfredo López — Developer Portfolio</title>
+    <meta name="description" content="Developer portfolio: Blockchain, DeFi, AI, Cloud.">
+    <!-- GitHub Contributions Calendar CSS (responsive) -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/github-calendar@2.3.2/dist/github-calendar-responsive.css" />
     <link rel="preload" href="assets/img/butterfly.png" as="image" type="image/png" />
     <link rel="stylesheet" href="assets/css/styles.css" />
   </head>
   <body>
-    <a class="skip-link" href="#main">Saltar al contenido</a>
+    <a class="skip-link" href="#main">Skip to content</a>
     <header class="site-header">
       <nav class="nav">
-        <a href="#about">Sobre mí</a>
-        <a href="#work">Proyectos</a>
-        <a href="#talks">Charlas</a>
-        <a href="#contact">Contacto</a>
+        <a href="#about">About</a>
+        <a href="#experience">Experience</a>
+        <a href="#stats">GitHub Stats</a>
+        <a href="#skills">Skills</a>
+        <a href="#contact">Contact</a>
       </nav>
-      <h1 class="hero">Hola, soy <span class="hl">Alfredo</span> — <span class="sub">Blockchain · DeFi · IA</span></h1>
+      <h1 class="hero">Hi, I'm <span class="hl">Alfredo</span> — <span class="sub">Blockchain · DeFi · AI</span></h1>
     </header>
 
     <!-- Decorative butterfly (screen-reader hidden) -->
@@ -36,34 +39,114 @@
 
     <main id="main">
       <section id="about" class="section">
-        <h2>Sobre mí</h2>
-        <p>Senior backend & smart contracts developer con foco en seguridad, ERC-4626/7540 y automatización con IA.</p>
+        <h2>About</h2>
+        <p>Senior backend and smart contracts developer focused on protocol security, ERC-4626/7540 vaults and AI-driven automation. I build secure DeFi infrastructure, cross-chain vaults, and automation services.</p>
       </section>
 
-      <section id="work" class="section">
-        <h2>Proyectos</h2>
+      <section id="experience" class="section">
+        <h2>Experience</h2>
         <ul class="cards">
-          <li class="card"><h3>Safe Infrastructure (Hedera)</h3><p>Deploys, tx-indexer, gateways y tooling.</p></li>
-          <li class="card"><h3>Vaults ERC-4626/7540</h3><p>Arquitectura multichain y cross-chain.</p></li>
-          <li class="card"><h3>AI + DeFi</h3><p>Ejecución automatizada con Python/FastAPI.</p></li>
+          <li class="card"><h3>Smart Contracts & Backend</h3><p>Designed and shipped ERC-4626/7540 vault architectures with strong security posture. Supported audits and delivered gas-optimized on-chain code.</p></li>
+          <li class="card"><h3>DeFi Infrastructure</h3><p>Built indexers and gateway services for reliable, observable data and transaction pipelines across networks.</p></li>
+          <li class="card"><h3>AI Automation for DeFi</h3><p>Implemented Python/FastAPI agents to automate on-chain workflows, risk checks and operational tasks.</p></li>
         </ul>
+        <p class="muted">Source: LinkedIn profile and recent GitHub activity.</p>
       </section>
 
-      <section id="talks" class="section">
-        <h2>Charlas</h2>
-        <p>Auditoría de seguridad, gas optimizations, infra de Safe, MCP para QA web.</p>
+      <section id="stats" class="section">
+        <h2>GitHub Stats (Live)</h2>
+        <div class="stats-grid" role="region" aria-label="GitHub dynamic stats">
+          <img
+            src="https://github-readme-stats.vercel.app/api?username=alfredolopez80&show_icons=true&theme=tokyonight&hide_border=true"
+            alt="GitHub summary card for @alfredolopez80 showing commits, stars, and more" loading="lazy" />
+          <img
+            src="https://github-readme-stats.vercel.app/api/top-langs/?username=alfredolopez80&layout=compact&theme=tokyonight&hide_border=true"
+            alt="Top languages used by @alfredolopez80 on GitHub" loading="lazy" />
+        </div>
+        <p class="muted">Languages and activity update in real-time via dynamic images.</p>
+      </section>
+
+      <section id="skills" class="section">
+        <h2>Skills from GitHub</h2>
+        <div class="skills-grid" role="region" aria-label="GitHub skills and contributions">
+          <img
+            src="https://streak-stats.demolab.com/?user=alfredolopez80&theme=dark&hide_border=true"
+            alt="GitHub contribution streak for @alfredolopez80" loading="lazy" />
+          <img
+            src="https://github-readme-activity-graph.vercel.app/graph?username=alfredolopez80&theme=tokyo-night&hide_border=true"
+            alt="GitHub contribution activity graph for @alfredolopez80" loading="lazy" />
+        </div>
+        <p class="muted">Auto-derived from recent commits and repositories.</p>
+      </section>
+
+      <section id="contributions" class="section">
+        <h2>GitHub Contributions Calendar</h2>
+        <div class="calendar" aria-live="polite"></div>
+        <noscript>
+          <img src="https://ghchart.rshah.org/alfredolopez80" alt="@alfredolopez80 GitHub contributions calendar" />
+        </noscript>
+        <p class="muted">Rendered client-side; falls back to static calendar image without JavaScript.</p>
+      </section>
+
+      <section id="skills-summary" class="section">
+        <h2>Skills Summary</h2>
+        <div class="skills-summary-grid">
+          <div class="skills-col">
+            <h3>Technical</h3>
+            <ul class="list">
+              <li>Solidity, ERC-20/4626/7540</li>
+              <li>TypeScript, Node.js, Python (FastAPI)</li>
+              <li>PostgreSQL, Redis, REST/GraphQL</li>
+              <li>Docker, CI, Cloud fundamentals</li>
+              <li>Security reviews, gas optimization</li>
+            </ul>
+          </div>
+          <div class="skills-col">
+            <h3>Soft Skills</h3>
+            <ul class="list">
+              <li>Team leadership and mentoring</li>
+              <li>Project coordination and delivery</li>
+              <li>Stakeholder communication</li>
+              <li>Problem solving and ownership</li>
+              <li>Quality, testing and a11y mindset</li>
+            </ul>
+          </div>
+        </div>
+        <p class="muted">Complemented by LinkedIn profile details.</p>
       </section>
 
       <section id="contact" class="section">
-        <h2>Contacto</h2>
-        <p>Escríbeme en <a href="mailto:alfredo@example.com">alfredo@example.com</a> o por X/Twitter.</p>
+        <h2>Contact</h2>
+        <p>Email me at <a href="mailto:alfredolopez80@gmail.com">alfredolopez80@gmail.com</a> or connect:</p>
+        <ul class="links">
+          <li><a href="https://www.linkedin.com/in/alfredolopez80/" rel="me">LinkedIn</a></li>
+          <li><a href="https://github.com/alfredolopez80" rel="me">GitHub</a></li>
+        </ul>
       </section>
     </main>
 
     <footer class="site-footer">
-      <small>© <span id="year"></span> Alfredo López. Hecho con Anime.js + Playwright.</small>
+      <small>© <span id="year"></span> Alfredo López. Built with Anime.js + Playwright.</small>
     </footer>
 
+    <!-- Contributions calendar init (module, tiny) -->
+    <script type="module">
+      // Attempt to import as ESM; fallback gracefully
+      const username = 'alfredolopez80';
+      try {
+        const mod = await import('https://esm.sh/github-calendar');
+        const GitHubCalendar = mod.default || mod;
+        GitHubCalendar('.calendar', username, { responsive: true });
+      } catch (err) {
+        try {
+          await import('https://cdn.jsdelivr.net/npm/github-calendar@2.3.2/dist/github-calendar.min.js');
+          // @ts-ignore global
+          window.GitHubCalendar && window.GitHubCalendar('.calendar', username, { responsive: true });
+        } catch (_) {
+          // Silent fail; <noscript> fallback image remains
+        }
+      }
+    </script>
     <!-- Anime.js ESM from jsDelivr (v4) -->
     <script type="module" src="assets/js/main.js"></script>
   </body>
