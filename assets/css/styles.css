@@ -1,11 +1,31 @@
-
+/* Nexuain Dark palette */
 :root {
-  --bg: #0b0e12;
-  --fg: #e6edf3;
-  --muted: #9aa4b2;
-  --brand: #59c9a5;
-  --card: #11161d;
-  --ring: #2b3542;
+  --bg: #0B0E12;
+  --bg-1: #0F141A;
+  --card: #11161D;
+  --ring: #2B3542;
+
+  --fg: #E6EDF3;
+  --muted: #9AA4B2;
+
+  --brand-purple: #6C3CF0;
+  --brand-purple-hover: #8B5CF6;
+
+  --brand-blue: #1E6DF2;
+  --brand-blue-hover: #3BA2FF;
+
+  --brand-orange: #FF9D3B;
+  --brand-orange-hover: #FFC247;
+
+  --accent-teal: #59C9A5;
+
+  --info: #38BDF8;
+  --success: #22C55E;
+  --warning: #F59E0B;
+  --danger: #EF4444;
+
+  /* Site accent: green */
+  --brand: var(--accent-teal);
 }
 * { box-sizing: border-box; }
 html, body { margin: 0; padding: 0; background: var(--bg); color: var(--fg); font-family: system-ui, -apple-system, Segoe UI, Roboto, Inter, 'Helvetica Neue', Arial, 'Noto Sans', 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', sans-serif; }
@@ -14,7 +34,7 @@ html, body { margin: 0; padding: 0; background: var(--bg); color: var(--fg); fon
 .site-header { position: sticky; top: 0; backdrop-filter: blur(10px); background: color-mix(in oklab, var(--bg), transparent 40%); border-bottom: 1px solid var(--ring); z-index: 10; }
 .nav { display: flex; gap: 1rem; padding: .75rem 1rem; }
 .nav a { color: var(--muted); text-decoration: none; font-weight: 600; }
-.nav a:hover { color: var(--fg); }
+.nav a:hover { color: var(--brand); }
 .hero { margin: 2rem 1rem; font-size: clamp(28px, 4vw, 48px); }
 .hero .hl { color: var(--brand); }
 .hero .sub { font-size: .6em; color: var(--muted); font-weight: 500; }
@@ -30,6 +50,24 @@ html, body { margin: 0; padding: 0; background: var(--bg); color: var(--fg); fon
 .skills-summary-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem; }
 .skills-col { background: var(--card); border: 1px solid var(--ring); border-radius: 16px; padding: 1rem; }
 .list { margin: .25rem 0 0 1rem; }
+
+/* Timeline inspired by Vinay/Olie, adapted to dark theme */
+.timeline { position: relative; margin: 2rem 0; padding-left: 1.5rem; }
+.timeline:before { content: ""; position: absolute; left: .5rem; top: 0; bottom: 0; width: 2px; background: var(--ring); }
+.timeline-item { position: relative; margin: 0 0 2rem 0; background: var(--card); border: 1px solid var(--ring); border-radius: 16px; padding: 1rem; }
+.timeline-dot { position: absolute; left: -0.1rem; top: 1rem; width: 10px; height: 10px; background: var(--brand); border-radius: 50%; box-shadow: 0 0 0 3px color-mix(in oklab, var(--brand), transparent 70%); }
+.timeline-content h3 { margin: 0 0 .25rem 0; }
+.timeline-content ul { margin: .5rem 0 0 1rem; }
+
+/* Buttons and badges (green-forward) */
+.btn { display: inline-flex; align-items: center; gap: .5rem; padding: .6rem .9rem; border-radius: 10px; font-weight: 600; text-decoration: none; border: 1px solid var(--ring); background: var(--bg-1); color: var(--fg); }
+.btn:hover { border-color: var(--brand); color: var(--fg); }
+.btn-primary { background: linear-gradient(135deg, var(--success), var(--accent-teal)); color: #0B0E12; border: none; }
+.btn-primary:hover { background: linear-gradient(135deg, var(--accent-teal), var(--success)); }
+.badge { display: inline-block; padding: .25rem .5rem; border-radius: 999px; font-size: .8rem; border: 1px solid var(--ring); background: var(--bg-1); color: var(--fg); }
+.badge-teal { background: color-mix(in oklab, var(--accent-teal), transparent 85%); color: var(--fg); border-color: color-mix(in oklab, var(--accent-teal), transparent 60%); }
+.badge-orange { background: color-mix(in oklab, var(--brand-orange), transparent 85%); color: var(--fg); border-color: color-mix(in oklab, var(--brand-orange), transparent 60%); }
+.badge-purple { background: color-mix(in oklab, var(--brand-purple), transparent 85%); color: var(--fg); border-color: color-mix(in oklab, var(--brand-purple), transparent 60%); }
 #motion-overlay { position: fixed; left: 0; top: 0; width: 100%; height: 100vh; pointer-events: none; z-index: 1; }
 #butterfly { position: fixed; width: 28px; height: 24px; z-index: 2; inset: auto auto auto auto; transform-origin: center; }
 .site-footer { padding: 2rem 1rem; border-top: 1px solid var(--ring); color: var(--muted); text-align: center; }

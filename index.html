@@ -45,12 +45,48 @@
 
       <section id="experience" class="section">
         <h2>Experience</h2>
-        <ul class="cards">
-          <li class="card"><h3>Smart Contracts & Backend</h3><p>Designed and shipped ERC-4626/7540 vault architectures with strong security posture. Supported audits and delivered gas-optimized on-chain code.</p></li>
-          <li class="card"><h3>DeFi Infrastructure</h3><p>Built indexers and gateway services for reliable, observable data and transaction pipelines across networks.</p></li>
-          <li class="card"><h3>AI Automation for DeFi</h3><p>Implemented Python/FastAPI agents to automate on-chain workflows, risk checks and operational tasks.</p></li>
-        </ul>
-        <p class="muted">Source: LinkedIn profile and recent GitHub activity.</p>
+        <div class="timeline">
+          <article class="timeline-item" aria-label="Latest role">
+            <div class="timeline-dot" aria-hidden="true"></div>
+            <div class="timeline-content">
+              <h3>Senior Smart Contracts & Backend Engineer</h3>
+              <p class="muted">Security-focused DeFi · ERC-4626/7540 · Multichain</p>
+              <ul>
+                <li>Designed and shipped ERC-4626/7540 vault architectures with audit readiness and measurable gas optimizations.</li>
+                <li>Delivered production-grade on-chain code with thorough test coverage and invariant checks.</li>
+                <li>Partnered with auditors to triage findings, patch issues fast and document mitigations.</li>
+              </ul>
+              <p class="muted">As listed on LinkedIn.</p>
+            </div>
+          </article>
+          <article class="timeline-item" aria-label="DeFi infrastructure">
+            <div class="timeline-dot" aria-hidden="true"></div>
+            <div class="timeline-content">
+              <h3>DeFi Infrastructure Engineer</h3>
+              <p class="muted">Indexers · Gateways · Observability</p>
+              <ul>
+                <li>Built and operated transaction indexers and data gateways across networks for reliable analytics and automations.</li>
+                <li>Added tracing/metrics, alerting and SLOs to improve MTTR and platform resilience.</li>
+                <li>Standardized interfaces to simplify cross-chain integrations.</li>
+              </ul>
+              <p class="muted">As listed on LinkedIn.</p>
+            </div>
+          </article>
+          <article class="timeline-item" aria-label="AI automation">
+            <div class="timeline-dot" aria-hidden="true"></div>
+            <div class="timeline-content">
+              <h3>AI Automation for DeFi</h3>
+              <p class="muted">Python · FastAPI · Agents</p>
+              <ul>
+                <li>Implemented execution agents and services to automate on-chain workflows and risk checks.</li>
+                <li>Integrated with wallets, schedulers and monitoring to enable safe unattended operations.</li>
+                <li>Exposed APIs and webhooks for composability with existing pipelines.</li>
+              </ul>
+              <p class="muted">As listed on LinkedIn.</p>
+            </div>
+          </article>
+        </div>
+        <p class="muted">Full details on <a href="https://www.linkedin.com/in/alfredolopez80/" rel="noopener">LinkedIn</a>.</p>
       </section>
 
       <section id="stats" class="section">
@@ -136,12 +172,24 @@
       try {
         const mod = await import('https://esm.sh/github-calendar');
         const GitHubCalendar = mod.default || mod;
-        GitHubCalendar('.calendar', username, { responsive: true });
+        // Some builds require 'new' to instantiate
+        try {
+          new GitHubCalendar('.calendar', username, { responsive: true });
+        } catch {
+          GitHubCalendar('.calendar', username, { responsive: true });
+        }
       } catch (err) {
         try {
           await import('https://cdn.jsdelivr.net/npm/github-calendar@2.3.2/dist/github-calendar.min.js');
           // @ts-ignore global
-          window.GitHubCalendar && window.GitHubCalendar('.calendar', username, { responsive: true });
+          if (window.GitHubCalendar) {
+            try {
+              // some versions expose a constructor
+              new window.GitHubCalendar('.calendar', username, { responsive: true });
+            } catch {
+              window.GitHubCalendar('.calendar', username, { responsive: true });
+            }
+          }
         } catch (_) {
           // Silent fail; <noscript> fallback image remains
         }
